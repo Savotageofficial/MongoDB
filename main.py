@@ -11,7 +11,7 @@ class doctor:
         self.speciality = speciality
 
 class patient:
-    def __init__(self , name : str , age : int , assigned_doctor : str = None):
+    def __init__(self , name : str , age : int , assigned_doctor : list = None):
         self.name = name
         self.age = age
         self.assigned_doctor = assigned_doctor
@@ -127,7 +127,7 @@ def aggregate():
 
 #OR
 
-# createAndInsert("Patients" , patient("karim" , 20 , ObjectId(1)))
+# createAndInsert("Patients" , patient("safwat" , 20 , ObjectId("6b0f11cb37c19b66b736787c")))
 
 #2-----------
 
