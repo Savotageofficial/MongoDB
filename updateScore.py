@@ -17,23 +17,23 @@ filter2 = {"_id" : {"$ne" : "1"}}
 
 
 doc1 = collection.find_one(filter1)
-doc2 = collection.find_one(filter2)
+doc2_ls = collection.find(filter2)
 
 
 ls: List = doc1.get("Score")
 ls.insert(3, 5)
-collection.update_one(filter, {"$set": {"Score": ls}})
+collection.update_one(filter1, {"$set": {"Score": ls}})
 
 
-filter = {"_id" : {"$ne" : "1"}}
 
-docs = collection.find(filter)
-
-for i in docs:
-    id = i.get("_id")
-    ls : List = i.get("Score")
-    ls.insert(4 , 6)
-    collection.update_one({"_id" : id} , {"$set" : {"Score" : ls}})
+collection.update_many(filter2, {"$push" :
+                                                {"Score" :
+                                                        {"$each" : 6 ,
+                                                         "$position" : 4
+                                                        }
+                                                 }
+                                        }
+                         )
 
 
 

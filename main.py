@@ -43,26 +43,24 @@ def updateDoc(collection_name : str, filter = {} , operation = {}):
 def updateScore(collection_name : str):
     collection = db[collection_name]
 
-    filter = {"_id": "1"}
+    filter1 = {"_id": "1"}
+    filter2 = {"_id": {"$ne": "1"}}
 
-    doc = collection.find_one(filter)
+    doc1 = collection.find_one(filter1)
+    doc2_ls = collection.find(filter2)
 
-    if doc is not None:
-        ls: list = doc.get("Score")
-        ls.insert(3, 5)
-        collection.update_one(filter, {"$set": {"Score": ls}})
+    ls: list = doc1.get("Score")
+    ls.insert(3, 5)
+    collection.update_one(filter1, {"$set": {"Score": ls}})
 
-    else:
-
-        filter = {"_id": {"$ne": "1"}}
-
-        docs = collection.find(filter)
-
-        for i in docs:
-            id = i.get("_id")
-            ls: list = i.get("Score")
-            ls.insert(4, 6)
-            collection.update_one({"_id": id}, {"$set": {"Score": ls}})
+    collection.update_many(filter2, {"$push":
+                                         {"Score":
+                                              {"$each": 6,
+                                               "$position": 4
+                                               }
+                                          }
+                                     }
+                           )
 
 
 def multiplyScore(collection_name : str , factor : int):
