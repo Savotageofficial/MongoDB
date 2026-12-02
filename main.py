@@ -74,7 +74,11 @@ def multiplyScore(collection_name : str , factor : int):
             scorels[index] = value * factor
         collection.update_one({"_id": doc.get("_id")}, {"$set": {"Score": scorels}})
 
-
+    #OR
+    collection.update_many(
+    {"Score":{"$exists":True}},
+    {"$mul":{"Score.$[]":20}}
+)
 
 def insert_related_patient(collection_name : str , pat : patient):
     collection = db[collection_name]
